@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "platform": "openproject",
+  "version": "synthetic-op",
+  "scope": "Procurement supported subset",
+  "complete": true,
+  "provenance": "synthetic",
+  "roles": [
+    "member",
+    "approver",
+    "accounting",
+    "reviewer"
+  ],
+  "states": [
+    "new",
+    "in_review",
+    "accepted",
+    "declined"
+  ],
+  "rules": [
+    {
+      "rule_id": "approval.purchase",
+      "title": "Purchase approval",
+      "kind": "transition",
+      "resource": "purchase",
+      "action": "approve",
+      "guard": {
+        "all": [
+          {
+            "role_in": [
+              "approver"
+            ]
+          },
+          {
+            "type_is": {
+              "field": "budget_cents",
+              "value": "integer"
+            }
+          },
+          {
+            "lt": {
+              "field": "budget_cents",
+              "value": 1000000
+            }
+          }
+        ]
+      },
+      "source_ref": "op:rule:approval.purchase",
+      "transition": {
+        "from": "in_review",
+        "to": "accepted"
+      },
+      "effects": [
+        {
+          "notify": "finance"
+        }
+      ]
+    },
+    {
+      "rule_id": "access.restricted",
+      "title": "Restricted project visibility",
+      "kind": "permission",
+      "resource": "confidential-project",
+      "action": "read",
+      "guard": {
+        "role_in": [
+          "accounting",
+          "reviewer"
+        ]
+      },
+      "source_ref": "op:rule:access.restricted"
+    },
+    {
+      "rule_id": "validation.cost-center",
+      "title": "Cost center required",
+      "kind": "validation",
+      "resource": "purchase",
+      "action": "submit",
+      "guard": {
+        "role_in": [
+          "member",
+          "approver"
+        ]
+      },
+      "source_ref": "op:rule:validation.cost-center",
+      "validator": {
+        "required": "cost_center"
+      }
+    },
+    {
+      "rule_id": "transition.reject",
+      "title": "Reject purchase",
+      "kind": "transition",
+      "resource": "purchase",
+      "action": "reject",
+      "guard": {
+        "role_in": [
+          "approver"
+        ]
+      },
+      "source_ref": "op:rule:transition.reject",
+      "transition": {
+        "from": "in_review",
+        "to": "declined"
+      }
+    },
+    {
+      "rule_id": "access.audit",
+      "title": "Audit evidence access",
+      "kind": "permission",
+      "resource": "audit-record",
+      "action": "read",
+      "guard": {
+        "role_in": [
+          "reviewer"
+        ]
+      },
+      "source_ref": "op:rule:access.audit"
+    }
+  ]
+}

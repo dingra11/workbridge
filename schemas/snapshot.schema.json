@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transition",
+            "permission",
+            "validation",
+            "plugin"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "resource": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Resource",
+          "type": "string"
+        },
+        "action": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "critical": {
+          "default": true,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "transition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Transition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "guard": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guard"
+        },
+        "validator": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validator"
+        },
+        "effects": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 30,
+          "title": "Effects",
+          "type": "array"
+        },
+        "source_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Source Ref",
+          "type": "string"
+        },
+        "support": {
+          "default": "supported",
+          "enum": [
+            "supported",
+            "unknown",
+            "unsupported"
+          ],
+          "title": "Support",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "title",
+        "kind",
+        "resource",
+        "action",
+        "source_ref"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "Transition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "jira-dc",
+        "openproject"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "scope": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "authorized-export",
+        "inventory-only"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "roles": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Roles",
+      "type": "array"
+    },
+    "states": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "States",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "maxItems": 1000,
+      "title": "Rules",
+      "type": "array"
+    }
+  },
+  "required": [
+    "platform",
+    "version",
+    "scope",
+    "complete",
+    "provenance",
+    "roles",
+    "rules"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

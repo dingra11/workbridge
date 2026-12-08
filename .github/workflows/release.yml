@@ -1,0 +1,26 @@
+name: Build draft release assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' twine
+      - run: python -m pytest -q
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: workbridge demo --scenario broken --out evidence
+      - run: sha256sum dist/* > checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbridge-prerelease-assets
+          path: |
+            dist/
+            checksums.txt
+            evidence/

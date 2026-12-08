@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 1000,
+      "title": "Rules",
+      "type": "object"
+    },
+    "roles": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 64,
+      "title": "Roles",
+      "type": "object"
+    },
+    "states": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 200,
+      "title": "States",
+      "type": "object"
+    },
+    "reviewed": {
+      "default": false,
+      "title": "Reviewed",
+      "type": "boolean"
+    },
+    "importer": {
+      "default": "manual logical mapping",
+      "maxLength": 200,
+      "title": "Importer",
+      "type": "string"
+    }
+  },
+  "title": "Mapping",
+  "type": "object"
+}

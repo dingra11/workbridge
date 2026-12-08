@@ -1,0 +1,7 @@
+# Critical non-PASS findings cannot be waived. Optional noncritical exceptions:
+# exceptions:
+#   WB-<finding-id>:
+#     approver: Migration owner
+#     justification: Accepted bounded noncritical exception
+#     expires: '2027-01-31'
+exceptions: {}

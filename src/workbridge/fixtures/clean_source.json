@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "platform": "jira-dc",
+  "version": "synthetic-dc",
+  "scope": "Procurement supported subset",
+  "complete": true,
+  "provenance": "synthetic",
+  "roles": [
+    "employee",
+    "manager",
+    "finance",
+    "auditor"
+  ],
+  "states": [
+    "draft",
+    "review",
+    "approved",
+    "rejected"
+  ],
+  "rules": [
+    {
+      "rule_id": "approval.purchase",
+      "title": "Purchase approval",
+      "kind": "transition",
+      "resource": "purchase",
+      "action": "approve",
+      "guard": {
+        "all": [
+          {
+            "role_in": [
+              "manager"
+            ]
+          },
+          {
+            "type_is": {
+              "field": "budget_cents",
+              "value": "integer"
+            }
+          },
+          {
+            "lt": {
+              "field": "budget_cents",
+              "value": 1000000
+            }
+          }
+        ]
+      },
+      "source_ref": "jira:rule:approval.purchase",
+      "transition": {
+        "from": "review",
+        "to": "approved"
+      },
+      "effects": [
+        {
+          "notify": "finance"
+        }
+      ]
+    },
+    {
+      "rule_id": "access.restricted",
+      "title": "Restricted project visibility",
+      "kind": "permission",
+      "resource": "confidential-project",
+      "action": "read",
+      "guard": {
+        "role_in": [
+          "finance",
+          "auditor"
+        ]
+      },
+      "source_ref": "jira:rule:access.restricted"
+    },
+    {
+      "rule_id": "validation.cost-center",
+      "title": "Cost center required",
+      "kind": "validation",
+      "resource": "purchase",
+      "action": "submit",
+      "guard": {
+        "role_in": [
+          "employee",
+          "manager"
+        ]
+      },
+      "source_ref": "jira:rule:validation.cost-center",
+      "validator": {
+        "required": "cost_center"
+      }
+    },
+    {
+      "rule_id": "transition.reject",
+      "title": "Reject purchase",
+      "kind": "transition",
+      "resource": "purchase",
+      "action": "reject",
+      "guard": {
+        "role_in": [
+          "manager"
+        ]
+      },
+      "source_ref": "jira:rule:transition.reject",
+      "transition": {
+        "from": "review",
+        "to": "rejected"
+      }
+    },
+    {
+      "rule_id": "access.audit",
+      "title": "Audit evidence access",
+      "kind": "permission",
+      "resource": "audit-record",
+      "action": "read",
+      "guard": {
+        "role_in": [
+          "auditor"
+        ]
+      },
+      "source_ref": "jira:rule:access.audit"
+    }
+  ]
+}

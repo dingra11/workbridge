@@ -1,0 +1,45 @@
+{
+  "$defs": {
+    "ExceptionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "approver": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Approver",
+          "type": "string"
+        },
+        "justification": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "expires": {
+          "title": "Expires",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approver",
+        "justification",
+        "expires"
+      ],
+      "title": "ExceptionRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "exceptions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ExceptionRecord"
+      },
+      "maxProperties": 1000,
+      "title": "Exceptions",
+      "type": "object"
+    }
+  },
+  "title": "Policy",
+  "type": "object"
+}

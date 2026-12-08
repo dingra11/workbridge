@@ -1,0 +1,17 @@
+{
+  "rules": {},
+  "roles": {
+    "employee": "member",
+    "manager": "approver",
+    "finance": "accounting",
+    "auditor": "reviewer"
+  },
+  "states": {
+    "draft": "new",
+    "review": "in_review",
+    "approved": "accepted",
+    "rejected": "declined"
+  },
+  "reviewed": true,
+  "importer": "Synthetic mapping v1 (no live import)"
+}
